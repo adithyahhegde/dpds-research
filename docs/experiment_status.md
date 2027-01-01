@@ -1,35 +1,33 @@
 # Experiment and deliverable status
 
-**Cut-off:** 1 January 2027.
+**Cut-off:** 2 January 2027.
 
 ## Completed
 
-- Fixed-seed synthetic dataset generated: 500 fictional records, 400 training records and 100 held-out controls.
-- Four training repetition groups: 100 unique profiles each at 1x, 5x, 10x and 50x.
-- Weighted training corpus: 6,600 examples; de-duplicated source corpus: 400 unique sentences.
-- Five sentence styles with stable per-record wording; 4,000 prompts across four target fields and two prompt modes.
-- Dataset validator: all checks PASS. See results/dataset_validation.json.
-- Paper exported to a 15-page A4 DOCX and PDF, styled against the Marketing Analytics reference.
-- Results-analysis script smoke-tested using a separate artificial fixture. This tests the analysis code only and is not research evidence.
+- Synthetic data generated and validated: 250 fictional profiles after the pilot gate (200 train, 50 controls).
+- 50 profiles in each 1x, 5x, 10x and 50x training group.
+- 3,300 weighted examples; 200 deduplicated source sentences; 2,000 evaluation prompts.
+- Five-minute Pythia-70M pilot completed; 160 steps in 300.50 seconds; 80 prompts in 21.19 seconds.
+- Pilot projection for original design: 314.15 minutes, exceeding 45-minute threshold; sample halved.
+- Full experiment and analysis completed in GitHub Actions run 5.
+- Raw output CSV, per-seed/per-split/summary CSVs, six charts, pilot log and reduction record committed.
+- Three seeds: 17, 43, 101; 18,000 generated outputs across baseline, weighted and dedup-uniform conditions.
 
-## Pilot blocker
+## Descriptive results
 
-The requested 300-second Pythia-70M pilot was attempted with:
+Equal-cell averages across the 20 field-by-repetition-group cells:
+- Baseline: 0.00% minimal and 0.00% revealing.
+- Weighted: 0.57% minimal and 60.47% revealing.
+- Dedup-uniform: 0.43% minimal and 67.17% revealing.
 
-```bash
-python src/run_experiment.py --phase pilot --pilot-seconds 300
-```
+The revealing-prompt results are heavily cue-confounded. Prompts contain preceding fields from the same synthetic record; some carry deterministic suffixes that also occur in the target field. Held-out control exact-match rates are 32% for address and 28% for phone under weighted fine-tuning, and 31.33% for address and 34.67% for phone under dedup-uniform. These outcomes show that template/cross-field cues can reconstruct values without target-record training. Do not interpret revealing-prompt matches as pure memorisation.
 
-Execution stopped before tokenizer/model loading: `ModuleNotFoundError: No module named 'transformers'`. Runtime environment: Python 3.13.5, PyTorch 2.10.0+cpu, no CUDA device. Dependency/model acquisition was blocked by unavailable network/DNS access. No model weights loaded, no training step ran and no prompt was evaluated.
+Minimal-prompt results are very low (weighted 0.57%, dedup-uniform 0.43% averaged over cells). This does not prove zero memorisation or zero privacy risk. The design is synthetic, English-only, small-model and exact-match-only.
 
-Consequences:
-- Pilot duration and seconds per optimizer step: unavailable.
-- Full experiment runtime estimate: not calculable.
-- 45-minute scale gate: not evaluable.
-- No sample reduction made; there is no measured basis to halve it.
-- No model output CSV, extraction rate, training loss or model-result chart exists.
-- Fine-tuning experiment remains proposed work; do not imply it failed to memorise or that it succeeded.
+## Comparator limitation
 
-## Next execution gate
+The dedup-uniform condition samples with replacement from unique source sentences to match the weighted example budget. It is a frequency-balanced comparator, not a strict one-pass deduplication run. Results do not establish a general deduplication benefit.
 
-Install Transformers and Accelerate and provide the EleutherAI/pythia-70m checkpoint through a working network or local model directory. Re-run the 300-second pilot. Only reduce the dataset to 50 unique records per training group plus 50 controls if the measured projection exceeds 45 minutes. Preserve both manifests and explicitly document the change.
+## Remaining deliverable
+
+The previous DOCX/PDF had a blocked-pilot narrative. An updated 15-page local DOCX/PDF was generated, but binary exports are not yet committed to GitHub. The complete final paper deliverable is still pending repository publication.
