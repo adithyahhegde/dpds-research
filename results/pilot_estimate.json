@@ -1,0 +1,23 @@
+{
+  "model_id": "EleutherAI/pythia-70m",
+  "seeds": [17, 43, 101],
+  "pilot_requested_seconds": 300,
+  "base_model_load_seconds": 2.5346719329999985,
+  "pilot_training": {
+    "steps": 160,
+    "elapsed_seconds": 300.500691556,
+    "seconds_per_step": 1.878129322225,
+    "mean_training_loss": 0.5127641327679158
+  },
+  "pilot_evaluation": {
+    "evaluated_prompts": 80,
+    "evaluation_seconds": 21.187775031,
+    "seconds_per_prompt": 0.2648471878875
+  },
+  "full_design_training_steps": 4950,
+  "full_design_evaluation_prompts": 36000,
+  "estimated_full_run_seconds": 18848.98161249475,
+  "estimated_full_run_minutes": 314.14969354157915,
+  "over_45_minute_threshold": true,
+  "projection_note": "Linear pilot-based estimate; actual time varies by hardware, caching and generation length. Checkpoint-save and fixed orchestration overhead are excluded."
+}
