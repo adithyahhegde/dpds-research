@@ -1,6 +1,9 @@
 name: DPDS synthetic experiment
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/dpds-experiment.yml'
 permissions:
   contents: write
 jobs:
