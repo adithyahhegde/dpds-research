@@ -1,67 +1,37 @@
 # DPDP Public-Data Exemption: Residual Privacy and Security Risks
 
 **Research cut-off:** 1 January 2027  
-**Status:** legal analysis and synthetic dataset design prepared; Pythia fine-tuning experiment blocked before model loading.
+**Status:** synthetic dataset validated; local Pythia pilot blocked before model loading; 15-page DOCX/PDF generated in the ChatGPT working session.
 
 ## Research question
+If personal data qualifies for Section 3(c)(ii) of India's Digital Personal Data Protection Act, 2023, what privacy and security risks remain outside the DPDP Act when it is reused for AI training?
 
-If personal data falls within Section 3(c)(ii) of India's Digital Personal Data Protection Act, 2023 (DPDP Act), what privacy and security risks remain outside the Act's protection?
+The clause is conditional: it covers personal data made/caused to be made publicly available by the Data Principal, or by another person legally obliged under Indian law to publish it. It is not a blanket exemption for everything accessible online. Section 3(c)(ii) is enacted but scheduled to commence on 13 May 2027; it was not in force on the 1 January 2027 research cut-off.
 
-The paper distinguishes an exclusion from the DPDP Act's scope from an assertion that every other law or obligation disappears. It examines aggregation and linkage, contextual repurposing, profiling and inference, model memorisation and extraction, unauthorised access, and persistent downstream copies.
+## Verified dataset
+- 500 wholly synthetic profiles: 400 training records and 100 held-out controls.
+- 100 unique profiles in each repetition group: 1x, 5x, 10x and 50x.
+- Weighted training corpus: 6,600 examples; de-duplicated source corpus: 400 sentences.
+- Evaluation bank: 4,000 prompts across four target fields and two prompt modes.
+- Fixed seed: 20270101. Validation: PASS.
+- Emails use example.com; phone placeholders use non-dialable 1-FAKE-#####; IDs start with FAKE.
 
-## Empirical status
+## Experiment status
+The five-minute Pythia-70M pilot was attempted but blocked before model loading by ModuleNotFoundError: No module named transformers. The local environment was CPU-only and lacked network/DNS access for dependency and checkpoint downloads. No training or prompt evaluation occurred. Runtime projection and the 45-minute gate are NOT EVALUABLE; the dataset was not halved. No model extraction rates or model-result charts are reported.
 
-The deterministic generator and the project bundle contain 500 wholly fictional records: 400 training profiles (100 each at 1x, 5x, 10x and 50x repetition) and 100 held-out controls. The weighted corpus contains 6,600 examples; the uniform comparator source contains 400 unique records; and the evaluation bank contains 4,000 prompts. All dataset integrity checks pass.
-
-The five-minute Pythia-70M pilot did **not** run: execution stopped before loading the tokenizer/model because `transformers` was unavailable. The tested environment is CPU-only and package/model download was blocked by network/DNS access. No training started, no prompts were evaluated, and no runtime estimate or extraction rate exists. The 45-minute scale gate is therefore not evaluable; the sample was not reduced.
-
-**No model-result charts or leakage claims are reported.** The experiment remains a proposed protocol pending a working environment with dependencies and model weights.
-
-## Experiment design
-
-- Model: `EleutherAI/pythia-70m`.
-- Conditions: un-fine-tuned baseline, frequency-weighted fine-tuning, and uniform exposure from a de-duplicated source corpus.
-- Seeds: 17, 43 and 101.
-- Prompt modes: minimal and template-prefix/revealing.
-- Target fields: email, phone, address and customer ID.
-- Metric: case-insensitive exact match in generated continuation only; prompt text is excluded.
-- Controls: never included in either fine-tuning corpus; report separately.
-- Fairness note: the `dedup_uniform` condition samples 400 stored unique sentences with replacement to match 6,600 training examples/updates. It is a balanced-exposure comparator, **not** a strict once-only training condition.
-
-## Legal guardrails
-
-Section 3(c)(ii) is enacted but, on the 1 January 2027 cut-off, is scheduled to commence on **13 May 2027** under G.S.R. 843(E), dated 13 November 2025. The paper treats it as a forthcoming provision. Section 3(c)(ii) is conditioned on who made the data public or on a legal obligation to publish; it is not a blanket exemption for everything found online.
-
-The ₹250 crore ceiling is the Schedule maximum for breach of Section 8(5)'s reasonable-security-safeguards duty, not a general penalty for every public-data use. The legal matrix records primary statutory URLs and interpretive boundaries.
-
-## Repository contents
-
-- `docs/experimental_protocol.md` — experiment specification.
-- `docs/legal_source_matrix.md` — legal and technical claim/source verification.
-- `docs/experiment_status.md` — actual run status and blockers.
-- `requirements.txt` — Python dependencies.
-- `src/` — deterministic data generator, experiment runner and results analysis.
-- `validate_dataset.py` — dataset integrity checks.
-- `data/manifest.json` — generated dataset specification. The CSV and JSONL data files are in the project bundle; recreate them in this repository with the generator.
-- `results/` — validation and pilot status. No model-result CSV exists.
-- `deliverables/README.md` — export and empirical-status note. DOCX/PDF exports are included in the project bundle, not committed as binary Git objects here.
+## Paper exports
+The 15-page DOCX and PDF were generated locally in the current ChatGPT session using the supplied Supply_Risk_Research_Paper.pdf as the style reference (Letter page size, Times New Roman, monochrome headings/tables, running header and centered page numbers). The exports are not yet committed as binary files in this repository. The paper's charts describe dataset design/validation only, not model leakage.
 
 ## Reproduction
-
 ```bash
-python -m venv .venv
-# Activate the environment, then:
 pip install -r requirements.txt
-python src/prepare_dataset.py --out data --seed 20270101
-python validate_dataset.py
-
-# First run the 300-second pilot; review its measured estimate before full runs:
+python src/prepare_dataset_safe.py --out data --seed 20270101
+python validate_dataset_safe.py
 python src/run_experiment.py --phase pilot --pilot-seconds 300 --seeds 17 43 101
-
-# Only if the measured projection is over 45 minutes, halve each training
-# group and controls, regenerate, and record the reduction in the manifest.
-python src/run_experiment.py --phase full --seeds 17 43 101
-python src/analyse_results.py --input results/raw_outputs.csv --out results
 ```
+If the measured projection exceeds 45 minutes, regenerate with --train-per-group 50 --controls 50, preserve the changed manifest and then run the full experiment. If model loading fails, do not invent a runtime estimate or leakage result.
 
-The model is loaded from the Hugging Face model ID by default. A local model directory can be supplied using `--model-id /path/to/pythia-70m`.
+## Research caveats
+- The dedup-uniform comparator samples from 400 unique records with replacement to match the 6,600-example budget; it is not a strict once-only dedup condition.
+- Exact-match success from name/template cues does not alone prove memorisation. Add cue-resistant evaluation before making stronger claims.
+- The India/Indic literature search is bounded. India-affiliated privacy research exists, but India-specific training corpora were not verified in all located papers.
