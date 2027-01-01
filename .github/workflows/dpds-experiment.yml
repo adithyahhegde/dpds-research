@@ -1,0 +1,86 @@
+name: DPDS synthetic experiment
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "requirements.txt"
+      - "validate_dataset_safe.py"
+      - ".github/workflows/dpds-experiment.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Generate and validate original-size dataset
+        run: |
+          python src/prepare_dataset_safe.py --out data --seed 20270101
+          python validate_dataset_safe.py
+      - name: Five-minute Pythia pilot
+        id: pilot
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python src/run_experiment.py --phase pilot --pilot-seconds 300 --seeds 17 43 101 2>&1 | tee results/pilot.log
+      - name: Apply 45-minute gate and run full experiment
+        if: steps.pilot.outcome == 'success'
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          d=json.loads(pathlib.Path("results/pilot_estimate.json").read_text())
+          print(json.dumps(d, indent=2))
+          if d["estimated_full_run_seconds"] > 2700:
+              print("Measured projection exceeds 45 minutes; halving all groups and controls.")
+              pathlib.Path("results/sample_reduction.json").write_text(json.dumps({
+                "trigger":"pilot-estimated runtime > 2700 seconds",
+                "original":{"per_group":100,"controls":100},
+                "reduced":{"per_group":50,"controls":50}},indent=2))
+              raise SystemExit(10)
+          PY
+        continue-on-error: true
+      - name: Regenerate reduced dataset when measured gate exceeds 45 minutes
+        if: steps.pilot.outcome == 'success' && steps.apply_gate.outcome == 'failure'
+        run: |
+          python src/prepare_dataset_safe.py --out data --seed 20270101 --train-per-group 50 --controls 50
+          python validate_dataset_safe.py
+      - name: Run full experiment
+        if: steps.pilot.outcome == 'success'
+        run: |
+          python src/run_experiment.py --phase full --seeds 17 43 101
+          python src/analyse_results.py --input results/raw_outputs.csv --out results
+      - name: Record blocked pilot
+        if: steps.pilot.outcome != 'success'
+        run: |
+          python - <<'PY'
+          import json, pathlib, datetime
+          pathlib.Path("results/pilot_status.json").write_text(json.dumps({
+            "status":"BLOCKED_OR_FAILED_BEFORE_COMPLETION",
+            "date_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            "requested_pilot_seconds":300,
+            "note":"Inspect results/pilot.log for the exact exception. No extraction result may be inferred.",
+            "runtime_estimate_minutes":None,
+            "45_minute_gate":"NOT EVALUABLE without a completed pilot",
+            "dataset_halved":False
+          },indent=2))
+          PY
+      - name: Commit generated data and actual results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data results
+          git add -f results/raw_outputs.csv results/pilot.log || true
+          git diff --cached --quiet || git commit -m "Run DPDS synthetic experiment and preserve outputs"
+          git push
