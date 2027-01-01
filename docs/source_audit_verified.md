@@ -23,3 +23,10 @@ Queries included combinations of “PII leakage”, “training-data extraction�
 
 ## Audit limitations
 India Code PDF redirected in browser; the statute was inspected in the local supplied Act PDF. MeitY commencement and Rules PDFs, GDPR and Singapore statutory text were opened directly. ACL/PMLR metadata and abstracts were checked. No Pythia model run occurred, and no result rate is asserted.
+
+## India/Indic PII detection resources (not LLM extraction evidence)
+- MaskFlow. (n.d.). *IndiaPII-Bench v1.0* [Dataset]. https://huggingface.co/datasets/maskflow-ai/indiapii-bench. Dataset card self-describes a synthetic benchmark of 2,000 documents and 13,468 labelled spans across seven domains, English and Hindi. This is PII detection data, not evidence of memorisation/extraction from an LLM.
+- Kandula, S. (2026). *Maskara Indian PII Dataset (Phase 2)* [Dataset]. https://huggingface.co/datasets/somukandula/maskara-indian-pii-200k. Card describes 250,000 synthetic training rows, English/Hindi and a template-disjoint evaluation split. It is an NER dataset, not a leakage study.
+- LatentAILabs. (n.d.). *Chitragupta: PII detection and redaction for Indian languages and Hinglish* [Model card]. https://huggingface.co/LatentAILabs/chitragupta-pii-indic. Card describes 13-language coverage and synthetic training/evaluation data. This is a detection/redaction model, not a training-data extraction study.
+
+These self-published model/dataset cards show India/Indic PII detection work exists. They do not establish that Indian-language PII has been extracted from generative-model training corpora. Search for a peer-reviewed, India-specific memorisation/extraction evaluation remains bounded and did not verify such a study.
