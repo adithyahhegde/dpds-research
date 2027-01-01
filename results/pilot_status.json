@@ -1,0 +1,18 @@
+{
+  "status": "BLOCKED_BEFORE_PILOT",
+  "timestamp_local": "2027-01-01",
+  "requested_pilot_seconds": 300,
+  "attempted_command": "python src/run_experiment.py --phase pilot --pilot-seconds 300",
+  "observed_error": "ModuleNotFoundError: No module named transformers",
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "cuda_available": false,
+    "transformers_installed": false
+  },
+  "model_download_or_training_started": false,
+  "five_minute_pilot_completed": false,
+  "runtime_estimate_minutes": null,
+  "45_minute_gate_decision": "NOT EVALUABLE: no timing data because the model/tokenizer could not be loaded; do not reduce the dataset based on an invented estimate.",
+  "remediation": "Install transformers and accelerate and make EleutherAI/pythia-70m weights available in an environment with working network access or a populated model cache; then rerun the 300-second pilot."
+}
