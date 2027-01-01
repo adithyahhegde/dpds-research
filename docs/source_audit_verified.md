@@ -1,0 +1,25 @@
+# Verified legal and technical source audit
+**Research cut-off: 1 January 2027.** This is a research source log, not legal advice.
+
+## Indian primary sources
+- Government of India. (2023). *The Digital Personal Data Protection Act, 2023* (Act 22 of 2023), s. 3(c)(ii), p. 4; s. 8(5), p. 8; Schedule item 1. https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf. The clause applies only where the Data Principal makes/causes publication or another person is legally obliged under Indian law to publish. Schedule item 1 sets up to ₹250 crore for breach of s. 8(5), not every public-data use.
+- Ministry of Electronics and Information Technology. (2025a). *G.S.R. 843(E): Notification appointing the dates on which provisions of the DPDP Act shall come into force*, cl. (c), p. 2. https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf. Sections 3–5 and other listed provisions commence 18 months after Gazette publication (13 May 2027); thus s. 3(c)(ii) is not operative on the cut-off.
+- Ministry of Electronics and Information Technology. (2025b). *G.S.R. 846(E): Digital Personal Data Protection Rules, 2025*, r. 1, p. 24. https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf. Rules 1,2,17–21 commenced on publication; r.4 after one year; rules 3,5–16,22,23 after 18 months.
+- Ministry of Electronics and Information Technology. (2025c). *G.S.R. 892(E): Corrigendum to the Digital Personal Data Protection Rules, 2025* (10 Dec 2025). MeitY index: https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa. The direct corrigendum PDF was not resolved in this run.
+
+## Comparative primary law
+- European Parliament & Council. (2016). *Regulation (EU) 2016/679 (GDPR)*, arts. 5,6,9(2)(e),14,24,32. https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng. Public availability is not a general exclusion; Art. 9(2)(e) is limited to special-category data and does not replace Art. 6.
+- Singapore. (2012/2026 consolidation). *Personal Data Protection Act 2012*, ss. 2,13,17–18,20,24–25; First Schedule Part 2 item 1. https://sso.agc.gov.sg/Act/PDPA2012?ViewType=Pdf&_=20261201124430. The current consolidation is labelled in force from 16 Oct 2026. Publicly available data is a no-consent exception within the Act, not an across-the-board exclusion.
+
+## Technical and India-linked research
+- Carlini, N., et al. (2021). *Extracting Training Data from Large Language Models*. USENIX Security, 2633–2650. https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting. Supports technical possibility under the paper's GPT-2 and attack conditions, not prevalence in all models.
+- Kandpal, N., Wallace, E., & Raffel, C. (2022). *Deduplicating Training Data Mitigates Privacy Risks in Language Models*. ICML/PMLR 162, 10697–10707. https://proceedings.mlr.press/v162/kandpal22a.html. Duplication/deduplication results are specific to evaluated data, models and attack.
+- Nakka, K. K., Frikha, A., Mendes, R., Jiang, X., & Zhou, X. (2025). *PII-Scope: A Comprehensive Study on Training Data Privacy Leakage in Pretrained LLMs*. IJCNLP/AACL, 3731–3765. https://doi.org/10.18653/v1/2025.ijcnlp-long.195. Up-to-fivefold is a maximum under evaluated query strategies, not a universal leakage rate.
+- Luo, X., Chen, Y., Li, Q., & Bjerva, J. (2026). *Do LLMs Really Memorize Personally Identifiable Information? Revisiting PII Leakage with a Cue-Controlled Memorization Framework*. ACL 2026, 33841–33861. https://doi.org/10.18653/v1/2026.acl-long.1560. Shows that lexical prompt cues can explain apparent reconstruction in their tested settings. The accessible record does not expose the language list; Hindi/Indic coverage is not verified.
+- Aditya, H., et al. (2024). *Evaluating Privacy Leakage and Memorization Attacks on Large Language Models (LLMs) in Generative AI Applications*. Journal of Software Engineering and Applications, 17(5), 421–447. https://doi.org/10.4236/jsea.2024.175023. India-affiliated authorship is verified; India-specific training data are not verified.
+
+## Bounded search
+Queries included combinations of “PII leakage”, “training-data extraction”, “memorisation”, “Indian data”, “India”, “Indic”, “Hindi”, “Hinglish”, “Indian languages”, “Aadhaar”, “PAN”, “UPI” and “LLM”. Search scope: ACL Anthology, publisher/proceedings pages, DOI pages, arXiv and public dataset/model cards. It found India-affiliated general LLM privacy research and synthetic Indian PII detection datasets. It did not verify a peer-reviewed study measuring extraction of real Indian personal data from LLM training corpora under DPDP s. 3(c)(ii). This is not proof of absence. Synthetic NER datasets/redactors are not evidence of training-data extraction.
+
+## Audit limitations
+India Code PDF redirected in browser; the statute was inspected in the local supplied Act PDF. MeitY commencement and Rules PDFs, GDPR and Singapore statutory text were opened directly. ACL/PMLR metadata and abstracts were checked. No Pythia model run occurred, and no result rate is asserted.
