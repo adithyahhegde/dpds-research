@@ -69,6 +69,16 @@ jobs:
             "dataset_halved":False
           },indent=2))
           PY
+      - name: Upload reproducibility and result artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dpds-run-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            data/
+            results/
+          if-no-files-found: warn
+          retention-days: 30
       - name: Commit generated data and actual results
         if: always()
         run: |
@@ -76,5 +86,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data results
           git add -f results/raw_outputs.csv results/pilot.log || true
-          git diff --cached --quiet || git commit -m "Run DPDS synthetic experiment and preserve outputs"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Run DPDS synthetic experiment and preserve outputs"
+            for attempt in 1 2 3; do
+              git fetch origin "${GITHUB_REF_NAME}"
+              git rebase "origin/${GITHUB_REF_NAME}"
+              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
+                exit 0
+              fi
+              sleep $((attempt * 3))
+            done
+            echo "Push failed after three fetch/rebase attempts; artifact remains available."
+            exit 1
+          fi
