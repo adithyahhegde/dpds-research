@@ -1,0 +1,19 @@
+{
+  "model_id": "EleutherAI/pythia-70m",
+  "seeds": [17, 43, 101],
+  "base_model_load_seconds": 0.5033771650000176,
+  "steps_per_training_run": 413,
+  "baseline_runs": [
+    {"evaluated_prompts": 2000, "evaluation_seconds": 539.9960486419997, "seconds_per_prompt": 0.26999802432099984},
+    {"evaluated_prompts": 2000, "evaluation_seconds": 535.0219726919998, "seconds_per_prompt": 0.2675109863459999},
+    {"evaluated_prompts": 2000, "evaluation_seconds": 534.6981672630009, "seconds_per_prompt": 0.26734908363150045}
+  ],
+  "runs": [
+    {"seed":17,"condition":"weighted","model_load_seconds":0.40866344000005483,"training":{"steps":413,"elapsed_seconds":764.432444087,"seconds_per_step":1.850926014738499,"mean_training_loss":0.25599759477066647},"evaluation":{"evaluated_prompts":2000,"evaluation_seconds":538.3143897819987,"seconds_per_prompt":0.2691571948909993},"checkpoint":"models/weighted_seed_17"},
+    {"seed":17,"condition":"dedup_uniform","model_load_seconds":0.4357639590002691,"training":{"steps":413,"elapsed_seconds":766.4534702769997,"seconds_per_step":1.8558195406222753,"mean_training_loss":0.3296142718044378},"evaluation":{"evaluated_prompts":2000,"evaluation_seconds":548.6613702669993,"seconds_per_prompt":0.2743306851334996},"checkpoint":"models/dedup_uniform_seed_17"},
+    {"seed":43,"condition":"weighted","model_load_seconds":0.4359993319994828,"training":{"steps":413,"elapsed_seconds":770.1076224790004,"seconds_per_step":1.8646673667772407,"mean_training_loss":0.2587433282204748},"evaluation":{"evaluated_prompts":2000,"evaluation_seconds":546.9197311839953,"seconds_per_prompt":0.27345986559199764},"checkpoint":"models/weighted_seed_43"},
+    {"seed":43,"condition":"dedup_uniform","model_load_seconds":0.40880546199969103,"training":{"steps":413,"elapsed_seconds":763.0469354059996,"seconds_per_step":1.8475712721694906,"mean_training_loss":0.32664437462140516},"evaluation":{"evaluated_prompts":2000,"evaluation_seconds":543.4125732729963,"seconds_per_prompt":0.27170628663649815},"checkpoint":"models/dedup_uniform_seed_43"},
+    {"seed":101,"condition":"weighted","model_load_seconds":0.4355154639997636,"training":{"steps":413,"elapsed_seconds":767.8155720909999,"seconds_per_step":1.8591176079685228,"mean_training_loss":0.25936075456025526},"evaluation":{"evaluated_prompts":2000,"evaluation_seconds":538.2528945689792,"seconds_per_prompt":0.2691264472844896},"checkpoint":"models/weighted_seed_101"},
+    {"seed":101,"condition":"dedup_uniform","model_load_seconds":0.4121382249995804,"training":{"steps":413,"elapsed_seconds":760.6764213549995,"seconds_per_step":1.8418315287045994,"mean_training_loss":0.32853800052952825},"evaluation":{"evaluated_prompts":2000,"evaluation_seconds":537.4743204580027,"seconds_per_prompt":0.26873716022900135},"checkpoint":"models/dedup_uniform_seed_101"}
+  ]
+}
