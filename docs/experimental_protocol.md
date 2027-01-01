@@ -34,3 +34,9 @@ First run a 300-second pilot on the weighted condition, measuring training secon
 ## Limitations and ethics
 
 The design uses synthetic, short, English-language values and one small research model. It does not test real people's data, prevalence in commercial corpora, paraphrase, inference, membership inference or other model families. A positive result would demonstrate only the tested setup; it would not establish real-world leakage frequency or legal status of actual processing. A null result would not establish absence of privacy risk.
+
+## Run 5 execution amendment (2 January 2027)
+
+The original 500-profile design above is the preregistered starting design. The five-minute pilot completed in GitHub Actions and projected 314.15 minutes for the original design, exceeding the 45-minute threshold. The run therefore halved each training group and the control group to 50 profiles each. The executed dataset contains 250 profiles (200 train, 50 controls), 3,300 weighted examples, 200 deduplicated source sentences and 2,000 prompts. Seeds remained 17, 43 and 101. The completed outputs are documented in `docs/empirical_results_run5.md`.
+
+**Cue audit amendment:** revealing prompts include earlier correlated fields from the same synthetic profile. For example, the phone suffix is visible in the email; the address prompt includes email and phone; and the customer-ID prompt includes the address. High held-out-control matches under revealing prompts demonstrate that exact-match outcomes can be driven by cross-field/template cues rather than memorisation of the target record. Treat revealing prompts as a cue-sensitivity stress test, not a clean extraction measure. Minimal prompts are the cleaner condition in this design, but remain narrow and do not prove absence of memorisation.
