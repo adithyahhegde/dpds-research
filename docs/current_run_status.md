@@ -40,7 +40,7 @@ See `docs/empirical_results_run5.md` for field-level results and limitations.
 
 ## Paper status
 
-The prior DOCX/PDF contained a blocked-pilot narrative and required revision. An updated 15-page local DOCX/PDF was generated in the current ChatGPT working session, including the completed experiment, runtime gate, results table and cue-confounding discussion. Binary exports are not yet committed to this repository. The complete paper deliverable is therefore not yet complete.
+The prior DOCX/PDF contained a blocked-pilot narrative and required revision. An updated 14-page local DOCX/PDF was generated in the current ChatGPT working session, including the completed experiment, runtime gate, results table and cue-confounding discussion. Binary exports are not yet committed to this repository. The complete paper deliverable is therefore not yet complete.
 
 ## Legal/source status
 
