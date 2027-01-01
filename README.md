@@ -34,4 +34,4 @@ If the measured projection exceeds 45 minutes, regenerate with --train-per-group
 ## Research caveats
 - The dedup-uniform comparator samples from 400 unique records with replacement to match the 6,600-example budget; it is not a strict once-only dedup condition.
 - Exact-match success from name/template cues does not alone prove memorisation. Add cue-resistant evaluation before making stronger claims.
-- The India/Indic literature search is bounded. India-affiliated privacy research exists, but India-specific training corpora were not verified in all located papers.
+- The India/Indic literature search is bounded. Luo et al. (ACL 2026) directly evaluates PII memorisation across 32 languages, including Hindi, Tamil and Malayalam, using public mC4. The study does not test Aadhaar/PAN/UPI or interpret DPDP s. 3(c)(ii). Aditya et al. (2024) is India-affiliated but reports Enron/Wiki/AGNews/XSum datasets, not an India-specific training corpus.
