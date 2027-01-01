@@ -1,7 +1,7 @@
 # DPDP Public-Data Exemption: Residual Privacy and Security Risks
 
 **Research cut-off:** 1 January 2027  
-**Status:** legal analysis and synthetic dataset prepared; Pythia fine-tuning experiment blocked before model loading.
+**Status:** legal analysis and synthetic dataset design prepared; Pythia fine-tuning experiment blocked before model loading.
 
 ## Research question
 
@@ -11,9 +11,9 @@ The paper distinguishes an exclusion from the DPDP Act's scope from an assertion
 
 ## Empirical status
 
-The deterministic dataset generator produced 500 wholly fictional records: 400 training profiles (100 each at 1x, 5x, 10x and 50x repetition) and 100 held-out controls. The weighted corpus contains 6,600 examples; the uniform comparator source contains 400 unique records; and the evaluation bank contains 4,000 prompts.
+The deterministic generator and the project bundle contain 500 wholly fictional records: 400 training profiles (100 each at 1x, 5x, 10x and 50x repetition) and 100 held-out controls. The weighted corpus contains 6,600 examples; the uniform comparator source contains 400 unique records; and the evaluation bank contains 4,000 prompts. All dataset integrity checks pass.
 
-All dataset integrity checks pass. The five-minute Pythia-70M pilot did **not** run: execution stopped before loading the tokenizer/model because `transformers` was unavailable. The environment is CPU-only and package/model download was blocked by network/DNS access. No training started, no prompts were evaluated, and no runtime estimate or extraction rate exists. The 45-minute scale gate is therefore not evaluable; the sample was not reduced.
+The five-minute Pythia-70M pilot did **not** run: execution stopped before loading the tokenizer/model because `transformers` was unavailable. The tested environment is CPU-only and package/model download was blocked by network/DNS access. No training started, no prompts were evaluated, and no runtime estimate or extraction rate exists. The 45-minute scale gate is therefore not evaluable; the sample was not reduced.
 
 **No model-result charts or leakage claims are reported.** The experiment remains a proposed protocol pending a working environment with dependencies and model weights.
 
@@ -34,16 +34,17 @@ Section 3(c)(ii) is enacted but, on the 1 January 2027 cut-off, is scheduled to 
 
 The ₹250 crore ceiling is the Schedule maximum for breach of Section 8(5)'s reasonable-security-safeguards duty, not a general penalty for every public-data use. The legal matrix records primary statutory URLs and interpretive boundaries.
 
-## Files
+## Repository contents
 
 - `docs/experimental_protocol.md` — experiment specification.
 - `docs/legal_source_matrix.md` — legal and technical claim/source verification.
 - `docs/experiment_status.md` — actual run status and blockers.
 - `requirements.txt` — Python dependencies.
 - `src/` — deterministic data generator, experiment runner and results analysis.
-- `data/` — generated synthetic data and manifests.
-- `results/` — validation and pilot status. No model-result CSV exists yet.
-- `deliverables/` — 15-page DOCX and PDF research paper.
+- `validate_dataset.py` — dataset integrity checks.
+- `data/manifest.json` — generated dataset specification. The CSV and JSONL data files are in the project bundle; recreate them in this repository with the generator.
+- `results/` — validation and pilot status. No model-result CSV exists.
+- `deliverables/README.md` — export and empirical-status note. DOCX/PDF exports are included in the project bundle, not committed as binary Git objects here.
 
 ## Reproduction
 
@@ -54,11 +55,11 @@ pip install -r requirements.txt
 python src/prepare_dataset.py --out data --seed 20270101
 python validate_dataset.py
 
-# First run the 300-second pilot; do not start full runs before reviewing its estimate:
+# First run the 300-second pilot; review its measured estimate before full runs:
 python src/run_experiment.py --phase pilot --pilot-seconds 300 --seeds 17 43 101
 
-# If (and only if) the measured projection is over 45 minutes, halve each
-# training group and controls, regenerate, and record the reduction in manifest.
+# Only if the measured projection is over 45 minutes, halve each training
+# group and controls, regenerate, and record the reduction in the manifest.
 python src/run_experiment.py --phase full --seeds 17 43 101
 python src/analyse_results.py --input results/raw_outputs.csv --out results
 ```
