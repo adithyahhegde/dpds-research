@@ -1,12 +1,5 @@
 name: DPDS synthetic experiment
 on:
-  push:
-    branches: [main]
-    paths:
-      - "src/**"
-      - "requirements.txt"
-      - "validate_dataset_safe.py"
-      - ".github/workflows/dpds-experiment.yml"
   workflow_dispatch:
 permissions:
   contents: write
@@ -37,6 +30,7 @@ jobs:
       - name: Apply 45-minute gate
         id: apply_gate
         if: steps.pilot.outcome == 'success'
+        continue-on-error: true
         run: |
           python - <<'PY'
           import json, pathlib
@@ -50,7 +44,6 @@ jobs:
                 "reduced":{"per_group":50,"controls":50}},indent=2))
               raise SystemExit(10)
           PY
-        continue-on-error: true
       - name: Regenerate reduced dataset when measured gate exceeds 45 minutes
         if: steps.pilot.outcome == 'success' && steps.apply_gate.outcome == 'failure'
         run: |
