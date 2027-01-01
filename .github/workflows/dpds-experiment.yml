@@ -34,7 +34,8 @@ jobs:
         run: |
           set -o pipefail
           python src/run_experiment.py --phase pilot --pilot-seconds 300 --seeds 17 43 101 2>&1 | tee results/pilot.log
-      - name: Apply 45-minute gate and run full experiment
+      - name: Apply 45-minute gate
+        id: apply_gate
         if: steps.pilot.outcome == 'success'
         run: |
           python - <<'PY'
