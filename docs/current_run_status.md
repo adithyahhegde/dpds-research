@@ -23,7 +23,7 @@ The full run and analysis completed. The repository now contains:
 - `results/exact_match_by_split.csv`
 - `results/exact_match_summary.csv`
 - six charts, one per condition and prompt mode
-- `results/pilot.log`, `results/sample_reduction.json`, `data/manifest.json`
+- `results/pilot.log`, `results/pilot_estimate.json`, `results/run_log.json`, `results/sample_reduction.json`, `data/manifest.json`
 
 GitHub Actions artifact `dpds-run-53186720363-1` (ID 18428361430) uploaded successfully. The Actions run and artifact are linked from the run page.
 
