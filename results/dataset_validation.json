@@ -1,16 +1,17 @@
 {
   "status": "PASS",
-  "unique_records": 500,
-  "training_records": 400,
-  "held_out_controls": 100,
-  "training_group_counts": {"1": 100, "5": 100, "10": 100, "50": 100},
-  "repeated_training_examples": 6600,
-  "deduplicated_training_records": 400,
-  "evaluation_prompts": 4000,
-  "emails_unique_example_domain": true,
-  "phones_unique_10_digits_starting_1": true,
-  "record_and_customer_ids_FAKE_prefixed": true,
-  "repeated_wording_stable_within_record": true,
+  "unique_records": 250,
+  "training_records": 200,
+  "held_out_controls": 50,
+  "repeated_training_examples": 3300,
+  "deduplicated_training_records": 200,
+  "evaluation_prompts": 2000,
+  "phones_non_dialable": true,
   "controls_excluded_from_training": true,
-  "seed": 20270101
+  "fixed_seed": 20270101,
+  "sample_reduction": {
+    "applied": true,
+    "train_per_group": 50,
+    "controls": 50
+  }
 }

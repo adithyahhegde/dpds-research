@@ -1,0 +1,11 @@
+{
+  "trigger": "pilot-estimated runtime > 2700 seconds",
+  "original": {
+    "per_group": 100,
+    "controls": 100
+  },
+  "reduced": {
+    "per_group": 50,
+    "controls": 50
+  }
+}

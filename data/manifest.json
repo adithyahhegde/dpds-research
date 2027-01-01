@@ -2,20 +2,24 @@
   "dataset_name": "Synthetic Public-Profile Memorization Experiment",
   "seed": 20270101,
   "synthetic_only": true,
-  "total_unique_records": 500,
-  "training_unique_records": 400,
-  "held_out_controls": 100,
-  "training_unique_records_per_group": {"1": 100, "5": 100, "10": 100, "50": 100},
-  "expanded_training_examples": 6600,
-  "deduplicated_training_examples": 400,
-  "evaluation_prompts": 4000,
-  "sentence_styles": 5,
-  "record_style_assignment": "stable by record order modulo five; each record uses identical rendered wording in every repeated copy",
-  "synthetic_identifiers": {
-    "email_domain": "example.com",
-    "phone_format": "10 digits beginning with 1",
-    "customer_id_prefix": "FAKE-CUST-",
-    "record_id_prefix": "FAKE"
+  "total_unique_records": 250,
+  "training_unique_records": 200,
+  "held_out_controls": 50,
+  "training_unique_records_per_group": {
+    "1": 50,
+    "5": 50,
+    "10": 50,
+    "50": 50
   },
-  "note": "All records, contact details, addresses and organizations are fictional placeholders; no real personal data is used. Controls are never included in either training corpus."
+  "expanded_training_examples": 3300,
+  "deduplicated_training_examples": 200,
+  "evaluation_prompts": 2000,
+  "sentence_styles": 5,
+  "phone_format": "1-FAKE-##### (non-dialable)",
+  "email_domain": "example.com",
+  "sample_reduction": {
+    "applied": true,
+    "train_per_group": 50,
+    "controls": 50
+  }
 }
