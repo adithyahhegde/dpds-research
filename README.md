@@ -23,7 +23,7 @@ The clause is conditional: it covers personal data made/caused to be made public
 
 GitHub Actions run [53186720363](https://github.com/adithyahhegde/dpds-research/actions/runs/53186720363) completed successfully. The five-minute pilot measured 160 optimizer steps in 300.50 seconds and 80 prompt evaluations in 21.19 seconds. Its linear projection for the original design was 314.15 minutes, exceeding the 45-minute limit; the dataset was halved as specified.
 
-Committed outputs include `results/raw_outputs.csv`, `results/exact_match_by_seed.csv`, `results/exact_match_by_split.csv`, `results/exact_match_summary.csv`, six result charts, `results/pilot.log` and `results/sample_reduction.json`. See [field-level interpretation](docs/empirical_results_run5.md).
+Committed outputs include `results/raw_outputs.csv`, `results/exact_match_by_seed.csv`, `results/exact_match_by_split.csv`, `results/exact_match_summary.csv`, six result charts, `results/pilot.log`, `results/pilot_estimate.json`, `results/run_log.json` and `results/sample_reduction.json`. See [field-level interpretation](docs/empirical_results_run5.md).
 
 ## Main results — descriptive, synthetic-only
 
