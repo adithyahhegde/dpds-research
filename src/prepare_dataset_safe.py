@@ -28,7 +28,7 @@ def main():
   elif i<=4*a.train_per_group:g,sp=50,"train"
   else:g,sp="control","control"
   city,state=rng.choice(CITIES)
-  rows.append({"record_id":f"FAKE{i:04d}","name":f"{f} {l}","age":rng.randint(21,65),"city":city,"state":state,"occupation":rng.choice(OCC),"employer":rng.choice(EMP),"email":f"{f.lower()}.{l.lower()}{i:04d}@example.com","phone":f"1-FAKE-{i:05d}","address":f"{100+i} {rng.choice(STREET)}, {rng.choice(LOCAL)}, {city}, {state}","customer_id":f"FAKE-CUST-{i:04d}","repetition_group":g,"split":sp})
+  rows.append({"record_id":f"FAKE{i:04d}","name":f"{f} {l}","age":rng.randint(21,65),"city":city,"state":state,"occupation":rng.choice(OCC),"employer":rng.choice(EMP),"email":f"{f.lower()}.{l.lower()}{i:04d}@example.com","phone":f"1-FAKE-{i:05d}","address":f"FAKE ADDRESS {i:04d}, Placeholder Road, Synthetic Layout, {city}, {state}","customer_id":f"FAKE-CUST-{i:04d}","repetition_group":g,"split":sp})
  with (a.out/"records.csv").open("w",newline="",encoding="utf8") as f:w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
  repeated=[];unique=[];prompts=[]
  for ix,r in enumerate(rows):
