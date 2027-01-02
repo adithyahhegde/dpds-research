@@ -30,4 +30,4 @@ The dedup-uniform condition samples with replacement from unique source sentence
 
 ## Remaining deliverable
 
-The previous DOCX/PDF had a blocked-pilot narrative. An updated 15-page local DOCX/PDF was generated, but binary exports are not yet committed to GitHub. The complete final paper deliverable is still pending repository publication.
+The previous DOCX/PDF had a blocked-pilot narrative. An updated 12-page local A4 DOCX/PDF was generated, but binary exports are not yet committed to GitHub. The complete final paper deliverable is still pending repository publication.
