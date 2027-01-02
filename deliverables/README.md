@@ -5,7 +5,7 @@
 The paper was re-audited and revised in this working session:
 - DOCX: 14 pages, 265,247 bytes; SHA-256 `f813a78b04b7c65bf9474c574f877a1a86b1cda237c8cb1361a2d8a5aa59d33e`.
 - PDF: 14 pages, US Letter, 421,621 bytes; SHA-256 `330ef6d1f3adae6107b08de72893ea32f8fb5d4edec3235aef0d449bf234e615`.
-- Complete Markdown source: 48,736 bytes; SHA-256 `e7e0939764706dd74820161c4b411ecede5b544a7d304b822ed99d6f9fb02956`.
+- Complete Markdown source: 48,560 bytes; SHA-256 `890fddad7fd4998e987431852a6e75d2fbc2060fe39cbace1f1f89807d7ba965`.
 
 The DOCX contains 136 paragraphs and six tables. The stale-status audit found and corrected remaining pre-execution language: “proposed experiment”, “hypotheses only; no results”, the original 6,600/400-example counts in the model-condition description, and a stale claim that the full run log was not committed. The completed study is now described with 3,300 weighted examples and 200 unique source sentences. The duplicate international-search note was removed. A phrase scan found no remaining references to a blocked/failed pilot, proposed/not-yet-run experiment, or missing run_log.json. The final PDF was regenerated from the revised DOCX and verified at 14 pages. The paper preserves the Run 5 cue-confounding interpretation and uses only the six committed Run 5 result charts.
 
@@ -17,7 +17,7 @@ Run 5 (GitHub Actions ID 53186720363) completed successfully. Its raw outputs, p
 
 The connected GitHub tools were inspected for a binary path. The Git data API exposes `create_blob` with `encoding=base64`, which can preserve exact DOCX/PDF bytes if the complete base64 payload is supplied. However, this run's GitHub connector cannot read a local `/mnt/data` path or accept a local-file handle; its `fetch` interface rejects binary responses, and no file-upload/streaming bridge from the working container into `create_blob` is exposed. The required base64 payloads (DOCX 353,664 characters; PDF 562,164 characters) could not be transferred into the connector in this run. No binary blob was created; neither binary is claimed to be committed.
 
-The complete Markdown source exists locally (48,736 bytes; 64,984 characters), but its entire contents likewise could not be passed from the container into the GitHub text-file API in this run. No partial or placeholder source file was committed. The exact local source is `/mnt/data/dpds_final_release/DPDS_Research_Paper_Source.md`. The local DOCX/PDF paths are `/mnt/data/DPDS_Research_Paper_Final.docx` and `/mnt/data/dpds_final_release/DPDS_Research_Paper_Final.pdf`. Their SHA-256 hashes are recorded above. This is a transfer-interface limitation, not a paper-generation or experiment failure.
+The complete Markdown source exists locally (48,560 bytes; 64,748 characters), but its entire contents likewise could not be passed from the container into the GitHub text-file API in this run. No partial or placeholder source file was committed. The exact local source is `/mnt/data/dpds_final_release/DPDS_Research_Paper_Source.md`. The local DOCX/PDF paths are `/mnt/data/DPDS_Research_Paper_Final.docx` and `/mnt/data/dpds_final_release/DPDS_Research_Paper_Final.pdf`. Their SHA-256 hashes are recorded above. This is a transfer-interface limitation, not a paper-generation or experiment failure.
 
 ## Current legal-source cross-check
 
