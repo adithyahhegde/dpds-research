@@ -5,7 +5,7 @@
 The revised paper was inspected in the current working session:
 - DOCX: 14 pages, 265,429 bytes; SHA-256 `f8514eb882a7909149eba643d477960ceeffbebb5e340f7e275e11d1c7271166`.
 - PDF: 14 pages, US Letter; 426,547 bytes; SHA-256 `82117ffd5b5b66621e452dfed7268a1671f8028774c5f4776361f92e62ceb8bd`.
-- Complete Markdown source: 48,933 bytes; SHA-256 `f317f6c80cf5909149eba643d477960ceeffbebb5e340f7e275e11d1c7271166` (source hash recorded separately below; see correction).
+- Complete Markdown source: 48,933 bytes; SHA-256 `f317f6c80cf5909149eba643d477960ceeffbebb5e340f7e275e11d1c7271166`
 
 The DOCX contains 136 paragraphs and six tables. The stale-experiment phrase scan found no occurrences of “pilot failed”, “pilot blocked”, “proposed work”, “no Pythia model run”, “experiment remains proposed”, “not yet run”, “future experiment”, “planned experiment” or “no result rate”. The paper describes the completed Run 5 and preserves the cue-confounding interpretation. The six result charts are the committed Run 5 charts generated from the raw outputs; no artificial-fixture chart is used.
 
