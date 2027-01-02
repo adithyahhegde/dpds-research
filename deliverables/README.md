@@ -2,12 +2,12 @@
 
 ## Verified local paper files
 
-The revised paper was inspected in the current working session:
-- DOCX: 14 pages, 265,429 bytes; SHA-256 `f8514eb882a7909149eba643d477960ceeffbebb5e340f7e275e11d1c7271166`.
-- PDF: 14 pages, US Letter; 426,547 bytes; SHA-256 `82117ffd5b5b66621e452dfed7268a1671f8028774c5f4776361f92e62ceb8bd`.
-- Complete Markdown source: 48,933 bytes; SHA-256 `f317f6c80cf5909149eba643d477960ceeffbebb5e340f7e275e11d1c7271166`
+The paper was re-audited and revised in this working session:
+- DOCX: 14 pages, 265,247 bytes; SHA-256 `f813a78b04b7c65bf9474c574f877a1a86b1cda237c8cb1361a2d8a5aa59d33e`.
+- PDF: 14 pages, US Letter, 421,621 bytes; SHA-256 `330ef6d1f3adae6107b08de72893ea32f8fb5d4edec3235aef0d449bf234e615`.
+- Complete Markdown source: 48,736 bytes; SHA-256 `e7e0939764706dd74820161c4b411ecede5b544a7d304b822ed99d6f9fb02956`.
 
-The DOCX contains 136 paragraphs and six tables. The stale-experiment phrase scan found no occurrences of “pilot failed”, “pilot blocked”, “proposed work”, “no Pythia model run”, “experiment remains proposed”, “not yet run”, “future experiment”, “planned experiment” or “no result rate”. The paper describes the completed Run 5 and preserves the cue-confounding interpretation. The six result charts are the committed Run 5 charts generated from the raw outputs; no artificial-fixture chart is used.
+The DOCX contains 136 paragraphs and six tables. The stale-status audit found and corrected remaining pre-execution language: “proposed experiment”, “hypotheses only; no results”, the original 6,600/400-example counts in the model-condition description, and a stale claim that the full run log was not committed. The completed study is now described with 3,300 weighted examples and 200 unique source sentences. The duplicate international-search note was removed. A phrase scan found no remaining references to a blocked/failed pilot, proposed/not-yet-run experiment, or missing run_log.json. The final PDF was regenerated from the revised DOCX and verified at 14 pages. The paper preserves the Run 5 cue-confounding interpretation and uses only the six committed Run 5 result charts.
 
 ## Run 5 evidence
 
@@ -15,9 +15,9 @@ Run 5 (GitHub Actions ID 53186720363) completed successfully. Its raw outputs, p
 
 ## Exact publication limitation
 
-The connected GitHub tools were inspected for a binary path. The Git data API exposes `create_blob` with `encoding=base64`, which can preserve exact DOCX/PDF bytes **if** the complete base64 payload is supplied. However, this run's GitHub connector cannot read a local `/mnt/data` path or accept a local-file handle; its `fetch` interface explicitly rejects binary responses, and no file-upload/streaming bridge from the working container into `create_blob` is exposed. The required base64 payloads (DOCX 353,908 characters; PDF 568,732 characters) could not be transferred into the connector in this run. Thus no binary blob was created and neither binary is claimed to be committed.
+The connected GitHub tools were inspected for a binary path. The Git data API exposes `create_blob` with `encoding=base64`, which can preserve exact DOCX/PDF bytes if the complete base64 payload is supplied. However, this run's GitHub connector cannot read a local `/mnt/data` path or accept a local-file handle; its `fetch` interface rejects binary responses, and no file-upload/streaming bridge from the working container into `create_blob` is exposed. The required base64 payloads (DOCX 353,664 characters; PDF 562,164 characters) could not be transferred into the connector in this run. No binary blob was created; neither binary is claimed to be committed.
 
-The complete Markdown source exists locally (48,933 bytes), but its entire contents likewise could not be passed from the container into the GitHub text-file API in this run. No partial or placeholder source file was committed. The exact local file is `/mnt/data/dpds_final_release/DPDS_Research_Paper_Source.md`; its SHA-256 is `f317f6c80cf5909149eba643d477960ceeffbebb5e340f7e275e11d1c7271166`. The local DOCX/PDF paths and their hashes are recorded above. This is a transfer-interface limitation, not a paper-generation or experiment failure.
+The complete Markdown source exists locally (48,736 bytes; 64,984 characters), but its entire contents likewise could not be passed from the container into the GitHub text-file API in this run. No partial or placeholder source file was committed. The exact local source is `/mnt/data/dpds_final_release/DPDS_Research_Paper_Source.md`. The local DOCX/PDF paths are `/mnt/data/DPDS_Research_Paper_Final.docx` and `/mnt/data/dpds_final_release/DPDS_Research_Paper_Final.pdf`. Their SHA-256 hashes are recorded above. This is a transfer-interface limitation, not a paper-generation or experiment failure.
 
 ## Current legal-source cross-check
 
@@ -25,4 +25,3 @@ The complete Markdown source exists locally (48,933 bytes), but its entire conte
 - DPDP s. 8(5): reasonable security safeguards; Schedule item 1 sets a ceiling of up to ₹250 crore for breach of that specific duty. Do not present it as a general penalty for public-data reuse, or assume the duty applies to processing excluded by s. 3(c)(ii). [Act and Schedule](https://www.meity.gov.in/static/uploads/2024/02/Digital-Personal-Data-Protection-Act-2023.pdf).
 - GDPR Art. 9(2)(e): a limited condition for special-category data manifestly made public by the data subject; it does not replace the Art. 6 lawful-basis requirement for processing. [EUR-Lex GDPR](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng).
 - Singapore PDPA s. 17(1) permits specified collection, use and disclosure without consent subject to the Schedules. First Schedule Part 2 item 1 covers personal data that is publicly available; s. 2 defines “publicly available” as generally available to the public and includes data observable by reasonably expected means at a public location/event. This is a no-consent exception within the continuing Act, not a blanket exclusion. [Official current consolidation](https://sso.agc.gov.sg/Act/PDPA2012?WholeDoc=1).
-
