@@ -47,4 +47,4 @@ Primary sources: [DPDP Act](https://www.indiacode.nic.in/bitstream/123456789/220
 
 ## Deliverables
 
-The updated 15-page DOCX and PDF were generated in the current ChatGPT working session. They include the completed run and the cue-confounding limitation, but binary exports have not yet been committed to GitHub. See `docs/current_run_status.md` for the remaining deliverable status.
+The updated 12-page DOCX and PDF were generated in the current ChatGPT working session. They include the completed run and the cue-confounding limitation, but binary exports have not yet been committed to GitHub. See `docs/current_run_status.md` and `docs/paper_delivery_status.md` for the remaining binary-publication status.
